@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Noto Sans Devanagari", "Noto Sans Malayalam", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Arabic", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Malayalam", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-canvas: var(--theme-canvas);
+  --color-canvas-glass: var(--theme-canvas-glass);
+  --color-surface: var(--theme-surface);
+  --color-surface-glass: var(--theme-surface-glass);
+  --color-surface-muted: var(--theme-surface-muted);
+  --color-surface-subtle: var(--theme-surface-subtle);
+  --color-ink: var(--theme-ink);
+  --color-ink-secondary: var(--theme-ink-secondary);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-ink-faint: var(--theme-ink-faint);
+  --color-hairline: var(--theme-hairline);
+  --color-hairline-strong: var(--theme-hairline-strong);
+  --color-pine: var(--theme-pine);
+  --color-pine-hover: var(--theme-pine-hover);
+  --color-pine-text: var(--theme-pine-text);
+  --color-pine-soft: var(--theme-pine-soft);
+  --color-pine-soft-hover: var(--theme-pine-soft-hover);
+  --color-brass: var(--theme-brass);
+  --color-brass-soft: var(--theme-brass-soft);
+  --color-danger: var(--theme-danger);
+  --color-danger-soft: var(--theme-danger-soft);
+  --color-danger-border: var(--theme-danger-border);
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-toast: var(--theme-toast);
+  --color-toast-ink: var(--theme-toast-ink);
+}
+
+:root {
+  /* Default dark palette (matched by <meta name="color-scheme" content="dark">) */
+  color-scheme: dark;
+
+  --theme-canvas: #0f1214;
+  --theme-canvas-glass: rgba(15, 18, 20, 0.92);
+  --theme-surface: #161b1e;
+  --theme-surface-glass: rgba(22, 27, 30, 0.9);
+  --theme-surface-muted: #1f262b;
+  --theme-surface-subtle: #232b31;
+  --theme-ink: #f1f5f9;
+  --theme-ink-secondary: #cbd5e1;
+  --theme-ink-muted: #94a3b8;
+  --theme-ink-faint: #7f8fa4;
+  --theme-hairline: #2b343b;
+  --theme-hairline-strong: #475569;
+  --theme-pine: #2a6f52;
+  --theme-pine-hover: #348563;
+  --theme-pine-text: #6ee7b7;
+  --theme-pine-soft: #163026;
+  --theme-pine-soft-hover: #1e4234;
+  --theme-brass: #e0b85c;
+  --theme-brass-soft: #2e2513;
+  --theme-danger: #f87171;
+  --theme-danger-soft: #311819;
+  --theme-danger-border: #7f1d1d;
+  --theme-success: #4ade80;
+  --theme-warning: #fbbf24;
+  --theme-toast: #f1f5f9;
+  --theme-toast-ink: #0f1214;
+
+  --theme-scrollbar-track: #161b1e;
+  --theme-scrollbar-thumb: #475569;
+  accent-color: var(--theme-pine);
+  scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
+}
+
+/* Light theme mapped from both <meta name="color-scheme"> and data-theme fallback */
+:root[data-theme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+
+  --theme-canvas: #fafafb;
+  --theme-canvas-glass: rgba(250, 251, 252, 0.95);
+  --theme-surface: #ffffff;
+  --theme-surface-glass: rgba(255, 255, 255, 0.9);
+  --theme-surface-muted: #f3f4f6;
+  --theme-surface-subtle: #f1f3f2;
+  --theme-ink: #141619;
+  --theme-ink-secondary: #4b5563;
+  --theme-ink-muted: #6b7280;
+  --theme-ink-faint: #9ca3af;
+  --theme-hairline: #e5e7eb;
+  --theme-hairline-strong: #d1d5db;
+  --theme-pine: #1b4332;
+  --theme-pine-hover: #143326;
+  --theme-pine-text: #1b4332;
+  --theme-pine-soft: #ecf3ef;
+  --theme-pine-soft-hover: #ddece4;
+  --theme-brass: #9a7b3e;
+  --theme-brass-soft: #f7f2e7;
+  --theme-danger: #b91c1c;
+  --theme-danger-soft: #fef2f2;
+  --theme-danger-border: #fecaca;
+  --theme-success: #15803d;
+  --theme-warning: #b45309;
+  --theme-toast: #141619;
+  --theme-toast-ink: #ffffff;
+
+  --theme-scrollbar-track: #f3f4f6;
+  --theme-scrollbar-thumb: #9ca3af;
+}
+
+/* Dark-only explicit override (keeps parity if meta is updated dynamically) */
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+/* Brand logo and theme toggle icon switching purely via CSS (no flash) */
+.theme-only-light {
+  display: none;
+}
+
+.theme-only-dark {
+  display: block;
+}
+
+:root[data-theme="light"] .theme-only-light,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-only-light {
+  display: block;
+}
+
+:root[data-theme="light"] .theme-only-dark,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-only-dark {
+  display: none;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--theme-pine-text);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--theme-pine-text);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MISOZA",
+  "description": "Modern responsive e-commerce boutique for fine stationery and sculpted artificial jewellery with Razorpay checkout, inventory management, order tracking, and real-time vendor analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
