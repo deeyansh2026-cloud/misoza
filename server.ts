@@ -2,7 +2,6 @@ import 'dotenv/config';
 import express, { type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createServer as createViteServer } from 'vite';
 import { z } from 'zod';
 import {
   hasEnvVendorPassword,
@@ -205,6 +204,14 @@ async function startServer() {
   });
 
   app.use(express.json({ limit: '1mb' }));
+
+  // Lightweight health check endpoint for Render / Railway
+  app.get('/api/health', (_req, res) => {
+    res.json({
+      status: 'ok',
+      razorpayConfigured: isRazorpayConfigured(),
+    });
+  });
 
   // IP-based regional Indian language detection
   app.get('/api/locale/detect', async (req, res) => {
@@ -697,6 +704,7 @@ async function startServer() {
   });
 
   if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

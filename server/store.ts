@@ -22,7 +22,9 @@ export const FREE_SHIPPING_THRESHOLD_CENTS = 49900;
 export const STANDARD_SHIPPING_CENTS = 6500;
 export const TAX_RATE = 0.12;
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.resolve(process.cwd(), '.data');
 const STORE_FILE = path.join(DATA_DIR, 'kala_quill_in_store.json');
 
 interface StoreState {

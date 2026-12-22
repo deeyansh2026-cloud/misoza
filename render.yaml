@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: misoza
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        value: https://misoza.shop
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: VENDOR_PASSWORD
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # Optional: mount a Render persistent disk and set DATA_DIR=/var/data,
+      # or configure a managed MySQL 8+ database using MYSQL_* below.
+      # - key: DATA_DIR
+      #   value: /var/data
+      # - key: MYSQL_HOST
+      #   sync: false
+      # - key: MYSQL_PORT
+      #   value: "3306"
+      # - key: MYSQL_USER
+      #   sync: false
+      # - key: MYSQL_PASSWORD
+      #   sync: false
+      # - key: MYSQL_DATABASE
+      #   value: kala_and_quill
